@@ -1,0 +1,6 @@
+{
+  "name": "AML Investigation Copilot",
+  "description": "An Explainable Multi-Agent RAG Framework for AML Investigation Using Transaction Graphs and Evidence-Grounded Reasoning (Adaptive Evidence Verification).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
