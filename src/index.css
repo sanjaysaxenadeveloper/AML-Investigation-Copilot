@@ -1,16 +1,36 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-mc-red: #EB001B;
+  --color-mc-red-hover: #C80017;
+  --color-mc-orange: #FF5F00;
+  --color-mc-orange-deep: #C84300;
+  --color-mc-gold: #F79E1B;
+  --color-mc-obsidian: #141413;
+  --color-mc-charcoal: #1C1B1A;
+  --color-mc-elevated: #252321;
+  --color-mc-canvas: #F7F6F3;
+}
+
 @layer base {
   :root {
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    accent-color: #EB001B;
   }
 
   body {
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #F7F6F3;
+    color: #141413;
+  }
+
+  .dark body {
+    background-color: #141413;
+    color: #F5F5F4;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -20,6 +40,11 @@
   code, pre, .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: #EB001B;
   }
 }
 

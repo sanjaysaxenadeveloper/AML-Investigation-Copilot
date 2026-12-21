@@ -36,29 +36,29 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
     if (!containerRef.current) return;
 
     const isDark = theme === 'dark';
-    const textColor = isDark ? '#e2e8f0' : '#0f172a';
-    const subEdgeColor = isDark ? '#475569' : '#94a3b8';
+    const textColor = isDark ? '#F5F5F4' : '#1C1917';
+    const subEdgeColor = isDark ? '#57534E' : '#A8A29E';
 
     const visNodes = egoGraph.nodes.map((n) => {
       const isFocal = n.account_id === egoGraph.focal_account_id;
       const isCited = highlightedIds.has(n.account_id);
 
-      let bg = isDark ? '#1e293b' : '#f1f5f9';
-      let border = isDark ? '#64748b' : '#94a3b8';
+      let bg = isDark ? '#292524' : '#F5F5F4';
+      let border = isDark ? '#78716C' : '#A8A29E';
 
       if (isFocal) {
-        bg = '#2563eb';
-        border = '#93c5fd';
+        bg = '#FF5F00';
+        border = '#F79E1B';
       } else if (n.suspicious_flag) {
-        bg = '#dc2626';
-        border = '#fca5a5';
+        bg = '#EB001B';
+        border = '#FDA4AF';
       } else if (n.kyc_risk === 'high') {
-        bg = '#d97706';
-        border = '#fcd34d';
+        bg = '#F79E1B';
+        border = '#FDE68A';
       }
 
       if (isCited && !isFocal) {
-        border = '#10b981';
+        border = '#10B981';
       }
 
       return {
@@ -71,7 +71,7 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
           border,
           highlight: {
             background: bg,
-            border: '#38bdf8',
+            border: '#FF5F00',
           },
         },
         font: {
@@ -90,9 +90,9 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
 
       let color = subEdgeColor;
       if (isCited) {
-        color = '#10b981';
+        color = '#10B981';
       } else if (isLaunderingSignal) {
-        color = '#f59e0b';
+        color = '#F79E1B';
       }
 
       return {
@@ -104,14 +104,14 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
         width: isCited ? 3 : 1.4,
         color: {
           color,
-          highlight: '#38bdf8',
+          highlight: '#FF5F00',
         },
         font: {
-          color: isDark ? '#cbd5e1' : '#334155',
+          color: isDark ? '#D6D3D1' : '#44403C',
           size: 10,
           face: 'IBM Plex Mono, monospace',
           strokeWidth: isDark ? 2 : 3,
-          strokeColor: isDark ? '#0f172a' : '#ffffff',
+          strokeColor: isDark ? '#141413' : '#FFFFFF',
         },
         smooth: {
           enabled: true,
@@ -172,17 +172,21 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
   };
 
   return (
-    <div className="relative w-full h-[460px] bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+    <div className="relative w-full h-[460px] bg-mc-canvas dark:bg-mc-obsidian border border-stone-200 dark:border-stone-800 rounded-lg overflow-hidden">
       <div ref={containerRef} className="w-full h-full" />
 
-      <div className="absolute top-3 left-3 flex flex-wrap items-center gap-4 px-3 py-1.5 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-md text-xs text-slate-600 dark:text-slate-300 pointer-events-none">
+      <div className="absolute top-3 left-3 flex flex-wrap items-center gap-4 px-3 py-1.5 bg-white/95 dark:bg-mc-charcoal/95 border border-stone-200 dark:border-stone-800 rounded-md text-xs text-stone-600 dark:text-stone-300 pointer-events-none">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-blue-600" />
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-mc-orange" />
           Focal Account
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-red-600" />
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-mc-red" />
           Conduit / Structuring Signal
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-mc-gold" />
+          High-Risk / Wire Edge
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500" />
@@ -194,7 +198,7 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
         <button
           type="button"
           onClick={() => setPhysicsEnabled((p) => !p)}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white dark:bg-mc-charcoal text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-800 rounded-md hover:border-mc-orange transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {physicsEnabled ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           {physicsEnabled ? 'Freeze Layout' : 'Resume Layout'}
@@ -202,7 +206,7 @@ export const AccountForceGraph: React.FC<AccountForceGraphProps> = ({
         <button
           type="button"
           onClick={handleFit}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-white dark:bg-mc-charcoal text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-800 rounded-md hover:border-mc-orange transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Maximize2 className="w-3.5 h-3.5" />
           Fit View

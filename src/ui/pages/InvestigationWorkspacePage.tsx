@@ -163,8 +163,8 @@ export const InvestigationWorkspacePage: React.FC = () => {
           onClick={() => handleEvidenceJump(id)}
           className={`px-2 py-0.5 text-xs font-mono rounded border transition-colors cursor-pointer ${
             focusedEvidenceId === id
-              ? 'bg-blue-600 text-white border-blue-600'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-blue-500'
+              ? 'bg-mc-red text-white border-mc-red'
+              : 'bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border-stone-300 dark:border-stone-700 hover:border-mc-orange'
           }`}
           title="Click to jump to underlying transaction, graph node/path, or knowledge passage"
         >
@@ -254,10 +254,10 @@ export const InvestigationWorkspacePage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Case Control Bar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-4">
+      <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5 space-y-4">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-stone-400 font-mono">
               <span>{scenario.scenario_id}</span>
               <span>·</span>
               <span>{scenario.alert.alert_id}</span>
@@ -272,10 +272,10 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 </>
               )}
             </div>
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+            <h1 className="text-xl font-semibold text-stone-900 dark:text-stone-100">
               {scenario.alert.account_id} — {accountWithCustomer?.customer.name}
             </h1>
-            <div className="text-xs text-slate-600 dark:text-slate-400">
+            <div className="text-xs text-stone-600 dark:text-stone-400">
               <span>Rule: {scenario.alert.rule_triggered}</span>
               <span className="mx-2">·</span>
               <span>Segment: {accountWithCustomer?.customer.segment}</span>
@@ -297,7 +297,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
             <select
               value={scenario.scenario_id}
               onChange={(e) => setSelectedScenarioId(e.target.value)}
-              className="px-3 py-2 text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+              className="px-3 py-2 text-xs font-mono bg-stone-50 dark:bg-mc-obsidian border border-stone-300 dark:border-stone-700 rounded-md text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-mc-orange"
             >
               {scenarios.map((s) => (
                 <option key={s.scenario_id} value={s.scenario_id}>
@@ -309,7 +309,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
             <select
               value={selectedSystemVariant}
               onChange={(e) => setSelectedSystemVariant(e.target.value as SystemVariant)}
-              className="px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+              className="px-3 py-2 text-xs font-medium bg-stone-50 dark:bg-mc-obsidian border border-stone-300 dark:border-stone-700 rounded-md text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-mc-orange"
             >
               {(Object.keys(SYSTEM_LABELS) as SystemVariant[]).map((v) => (
                 <option key={v} value={v}>
@@ -324,7 +324,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
               onClick={() =>
                 void launchInvestigation(scenario.scenario_id, selectedSystemVariant)
               }
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-mc-red hover:bg-mc-red-hover disabled:opacity-50 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               {isInvestigating ? 'Running Agents...' : 'Run Investigation'}
@@ -334,8 +334,8 @@ export const InvestigationWorkspacePage: React.FC = () => {
 
         {/* AEV Ablation Toggles (Active when Proposed + AEV is selected) */}
         {selectedSystemVariant === 'proposed_aev' && (
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-4 text-xs no-print">
-            <span className="font-medium text-slate-700 dark:text-slate-300">
+          <div className="pt-3 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center gap-4 text-xs no-print">
+            <span className="font-medium text-stone-700 dark:text-stone-300">
               AEV Verification Gates (Ablation Toggles):
             </span>
             {(
@@ -350,13 +350,13 @@ export const InvestigationWorkspacePage: React.FC = () => {
             ).map(([key, label]) => (
               <label
                 key={key}
-                className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 cursor-pointer select-none"
+                className="inline-flex items-center gap-1.5 text-stone-600 dark:text-stone-300 cursor-pointer select-none"
               >
                 <input
                   type="checkbox"
                   checked={config.aevToggles[key]}
                   onChange={() => toggleAblation(key)}
-                  className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-stone-300"
                 />
                 {label}
               </label>
@@ -379,7 +379,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
             <button
               type="button"
               onClick={() => updateConfig({ offlineMode: true })}
-              className="px-3 py-1.5 text-xs font-medium bg-white dark:bg-slate-900 border border-red-300 dark:border-red-800 text-red-800 dark:text-red-200 rounded-md hover:bg-red-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-3 py-1.5 text-xs font-medium bg-white dark:bg-mc-charcoal border border-red-300 dark:border-red-800 text-red-800 dark:text-red-200 rounded-md hover:bg-red-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               Enable Demo (Offline) Mode
             </button>
@@ -389,16 +389,16 @@ export const InvestigationWorkspacePage: React.FC = () => {
 
       {/* Live Agent State-Machine Progress Stream while running */}
       {isInvestigating && (
-        <div className="p-4 bg-white dark:bg-slate-900 border border-blue-300 dark:border-blue-800 rounded-lg space-y-3">
+        <div className="p-4 bg-white dark:bg-mc-charcoal border border-mc-orange/60 dark:border-mc-orange/70 rounded-lg space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-blue-700 dark:text-blue-300">
+            <span className="text-xs font-semibold text-mc-red dark:text-mc-gold">
               Orchestrator State Machine Running — Current Node: {liveState}
             </span>
-            <span className="text-xs font-mono text-slate-500 tabular-nums">
+            <span className="text-xs font-mono text-stone-500 tabular-nums">
               {liveAuditStream.length} events logged
             </span>
           </div>
-          <div className="max-h-36 overflow-y-auto space-y-1 font-mono text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 p-3 rounded border border-slate-200 dark:border-slate-800">
+          <div className="max-h-36 overflow-y-auto space-y-1 font-mono text-xs text-stone-600 dark:text-stone-300 bg-stone-50 dark:bg-mc-obsidian p-3 rounded border border-stone-200 dark:border-stone-800">
             {liveAuditStream.map((e) => (
               <div key={e.entry_id}>
                 [{e.entry_id}] {e.actor}: {e.summary} ({e.latency_ms}ms)
@@ -409,7 +409,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg no-print">
+      <div className="flex flex-wrap items-center gap-1 p-1 bg-stone-100 dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg no-print">
         {(
           [
             ['report', 'Final Report & Audit Trail'],
@@ -426,8 +426,8 @@ export const InvestigationWorkspacePage: React.FC = () => {
             onClick={() => setActiveTab(tabKey)}
             className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === tabKey
-                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-stone-800 text-mc-red dark:text-mc-gold font-semibold shadow-xs'
+                : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200'
             }`}
           >
             {label}
@@ -438,43 +438,43 @@ export const InvestigationWorkspacePage: React.FC = () => {
       {/* TAB 1: Timeline & Ledger */}
       {activeTab === 'timeline' && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100 mb-1">
+          <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5">
+            <h2 className="text-base font-semibold text-stone-900 dark:text-stone-100 mb-1">
               90-Day Transaction Velocity & Cash Flow Timeline
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            <p className="text-xs text-stone-500 dark:text-stone-400 mb-4">
               Daily aggregated inflows, cash deposit placements, and outflows for{' '}
               <span className="font-mono">{scenario.alert.account_id}</span>
             </p>
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={previewTimeline}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={theme === 'dark' ? '#1e293b' : '#e2e8f0'} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={theme === 'dark' ? '#292524' : '#E7E5E4'} />
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: theme === 'dark' ? '#0f172a' : '#ffffff',
-                      borderColor: theme === 'dark' ? '#334155' : '#cbd5e1',
+                      backgroundColor: theme === 'dark' ? '#1C1B1A' : '#FFFFFF',
+                      borderColor: theme === 'dark' ? '#44403C' : '#D6D3D1',
                       fontSize: 12,
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="inflow_amount" name="Total Inflow ($)" fill="#2563eb" />
-                  <Bar dataKey="cash_inflow_amount" name="Cash Deposit Inflow ($)" fill="#d97706" />
-                  <Bar dataKey="outflow_amount" name="Total Outflow ($)" fill="#dc2626" />
+                  <Bar dataKey="inflow_amount" name="Total Inflow ($)" fill="#F79E1B" />
+                  <Bar dataKey="cash_inflow_amount" name="Cash Deposit Inflow ($)" fill="#FF5F00" />
+                  <Bar dataKey="outflow_amount" name="Total Outflow ($)" fill="#EB001B" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                 Focal Account Ledger Records ({focalTransactions.length})
               </h3>
               {focusedEvidenceId?.startsWith('TXN-') && (
-                <span className="text-xs font-mono text-blue-600 dark:text-blue-400">
+                <span className="text-xs font-mono text-mc-red dark:text-mc-gold font-medium">
                   Focused Evidence: {focusedEvidenceId}
                 </span>
               )}
@@ -482,7 +482,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400">
+                  <tr className="border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-mc-obsidian/60 text-stone-500 dark:text-stone-400">
                     <th className="py-2.5 px-4">Txn ID</th>
                     <th className="py-2.5 px-4">Timestamp</th>
                     <th className="py-2.5 px-4">From → To</th>
@@ -491,7 +491,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                     <th className="py-2.5 px-4 text-right">Amount (USD)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                   {focalTransactions.map((t) => {
                     const isFocused = focusedEvidenceId === t.txn_id;
                     const isCited = highlightedGraphIds.has(t.txn_id);
@@ -500,29 +500,29 @@ export const InvestigationWorkspacePage: React.FC = () => {
                         key={t.txn_id}
                         className={
                           isFocused
-                            ? 'bg-blue-50 dark:bg-blue-950/50'
+                            ? 'bg-mc-orange/12 dark:bg-mc-orange/20'
                             : isCited
                               ? 'bg-emerald-50/50 dark:bg-emerald-950/20'
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                              : 'hover:bg-stone-50 dark:hover:bg-stone-800/40'
                         }
                       >
-                        <td className="py-2.5 px-4 font-mono font-medium text-slate-900 dark:text-slate-100">
+                        <td className="py-2.5 px-4 font-mono font-medium text-stone-900 dark:text-stone-100">
                           {t.txn_id}
                           {isCited ? ' · Cited' : ''}
                         </td>
-                        <td className="py-2.5 px-4 font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                        <td className="py-2.5 px-4 font-mono tabular-nums text-stone-600 dark:text-stone-400">
                           {t.timestamp.slice(0, 16).replace('T', ' ')}
                         </td>
-                        <td className="py-2.5 px-4 font-mono text-slate-800 dark:text-slate-200">
+                        <td className="py-2.5 px-4 font-mono text-stone-800 dark:text-stone-200">
                           {t.from_acct} → {t.to_acct}
                         </td>
-                        <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400">
+                        <td className="py-2.5 px-4 text-stone-600 dark:text-stone-400">
                           {t.channel} · {t.country}
                         </td>
-                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-4 text-stone-700 dark:text-stone-300">
                           {t.memo}
                         </td>
-                        <td className="py-2.5 px-4 text-right font-mono font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                        <td className="py-2.5 px-4 text-right font-mono font-semibold tabular-nums text-stone-900 dark:text-stone-100">
                           ${t.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                         </td>
                       </tr>
@@ -547,27 +547,27 @@ export const InvestigationWorkspacePage: React.FC = () => {
             />
 
             {discoveredGraphPaths.length > 0 && (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-3">
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-4 space-y-3">
+                <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                   Deterministic Structural Paths Detected ({discoveredGraphPaths.length})
                 </h3>
-                <div className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+                <div className="divide-y divide-stone-200 dark:divide-stone-800 text-xs">
                   {discoveredGraphPaths.map((p) => (
                     <div key={p.path_id} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="font-mono font-semibold text-stone-900 dark:text-stone-100">
                           {p.path_id}
                         </span>
-                        <span className="mx-2 text-slate-400">·</span>
-                        <span className="text-slate-700 dark:text-slate-300">{p.description}</span>
-                        <div className="mt-1 font-mono text-slate-500">
+                        <span className="mx-2 text-stone-400">·</span>
+                        <span className="text-stone-700 dark:text-stone-300">{p.description}</span>
+                        <div className="mt-1 font-mono text-stone-500">
                           Txns: {p.txn_ids.join(', ')} · Total: ${p.total_amount.toLocaleString()}
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => setFocusedEvidenceId(p.path_id)}
-                        className="px-2.5 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="px-2.5 py-1 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-mc-red hover:text-white rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         Highlight Path
                       </button>
@@ -578,25 +578,25 @@ export const InvestigationWorkspacePage: React.FC = () => {
             )}
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-4">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5 space-y-4">
+            <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
               Graph Node & Edge Inspector
             </h3>
             {!selectedGraphEntity ? (
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
                 Click any account node or directed transaction arrow in the force-directed graph to inspect KYC attributes, pass-through ratios, community clusters, and transfer details.
               </p>
             ) : selectedGraphEntity.type === 'node' ? (
               <div className="space-y-3 text-xs">
-                <div className="pb-2 border-b border-slate-200 dark:border-slate-800">
-                  <div className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="pb-2 border-b border-stone-200 dark:border-stone-800">
+                  <div className="font-mono text-sm font-semibold text-stone-900 dark:text-stone-100">
                     {selectedGraphEntity.node.account_id}
                   </div>
-                  <div className="text-slate-600 dark:text-slate-400">
+                  <div className="text-stone-600 dark:text-stone-400">
                     {selectedGraphEntity.node.customer_name} ({selectedGraphEntity.node.customer_id})
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-slate-700 dark:text-slate-300">
+                <div className="grid grid-cols-2 gap-2 text-stone-700 dark:text-stone-300">
                   <div>Segment: {selectedGraphEntity.node.segment}</div>
                   <div>KYC Risk: {selectedGraphEntity.node.kyc_risk}</div>
                   <div>Country: {selectedGraphEntity.node.country}</div>
@@ -616,15 +616,15 @@ export const InvestigationWorkspacePage: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-3 text-xs">
-                <div className="pb-2 border-b border-slate-200 dark:border-slate-800">
-                  <div className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="pb-2 border-b border-stone-200 dark:border-stone-800">
+                  <div className="font-mono text-sm font-semibold text-stone-900 dark:text-stone-100">
                     {selectedGraphEntity.txn.txn_id}
                   </div>
-                  <div className="font-mono text-slate-600 dark:text-slate-400">
+                  <div className="font-mono text-stone-600 dark:text-stone-400">
                     {selectedGraphEntity.txn.from_acct} → {selectedGraphEntity.txn.to_acct}
                   </div>
                 </div>
-                <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
+                <div className="space-y-1.5 text-stone-700 dark:text-stone-300">
                   <div className="font-mono font-semibold tabular-nums text-sm">
                     Amount: ${selectedGraphEntity.txn.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })} USD
                   </div>
@@ -641,24 +641,24 @@ export const InvestigationWorkspacePage: React.FC = () => {
 
       {/* TAB 3: Retrieved Knowledge Passages */}
       {activeTab === 'passages' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-4">
+        <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="text-base font-semibold text-stone-900 dark:text-stone-100">
                 Hybrid RAG Retrieved Passages
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 Section-chunked AML guidance ranked via BM25 + Dense Vector + Reciprocal Rank Fusion + Reranker
               </p>
             </div>
           </div>
 
           {!activeRun ? (
-            <p className="text-sm text-slate-500 py-8 text-center">
+            <p className="text-sm text-stone-500 py-8 text-center">
               Click &ldquo;Run Investigation&rdquo; above to retrieve and rank AML knowledge passages for this alert.
             </p>
           ) : (
-            <div className="divide-y divide-slate-200 dark:divide-slate-800">
+            <div className="divide-y divide-stone-200 dark:divide-stone-800">
               {activeRun.retrieved_passages.map((p) => {
                 const isFocused =
                   focusedEvidenceId === p.chunk.chunk_id ||
@@ -667,26 +667,26 @@ export const InvestigationWorkspacePage: React.FC = () => {
                   <div
                     key={p.chunk.chunk_id}
                     className={`py-4 space-y-2 ${
-                      isFocused ? 'bg-blue-50/60 dark:bg-blue-950/30 px-3 rounded-md' : ''
+                      isFocused ? 'bg-mc-orange/10 dark:bg-mc-orange/20 px-3 rounded-md' : ''
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div className="font-medium text-sm text-slate-900 dark:text-slate-100">
-                        <span className="font-mono text-xs text-blue-600 dark:text-blue-400 mr-2">
+                      <div className="font-medium text-sm text-stone-900 dark:text-stone-100">
+                        <span className="font-mono text-xs text-mc-red dark:text-mc-gold mr-2">
                           {p.chunk.chunk_id}
                         </span>
                         {p.chunk.doc_title}
                       </div>
-                      <div className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                      <div className="text-xs font-mono tabular-nums text-stone-500 dark:text-stone-400">
                         Final={p.final_score.toFixed(3)} · BM25 #{p.bm25_rank ?? '—'} · Dense #
                         {p.dense_rank ?? '—'} · RRF={p.rrf_score.toFixed(4)} · Rerank #{p.rerank_rank}
                       </div>
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                    <div className="text-xs text-stone-500 dark:text-stone-400">
                       Section: {p.chunk.section_heading} · Type: {p.chunk.source_type} · Source:{' '}
                       <span className="font-mono">{p.chunk.source_url}</span>
                     </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">
+                    <p className="text-xs text-stone-700 dark:text-stone-300 whitespace-pre-line leading-relaxed">
                       {p.chunk.text}
                     </p>
                   </div>
@@ -701,7 +701,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
       {activeTab === 'findings' && (
         <div className="space-y-4">
           {!activeRun ? (
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-8 text-center text-sm text-slate-500">
+            <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-8 text-center text-sm text-stone-500">
               Run an investigation to inspect structured specialist findings and clickable evidence links.
             </div>
           ) : (
@@ -713,11 +713,11 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 return (
                   <div
                     key={f.finding_id}
-                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-3"
+                    className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="text-slate-500 dark:text-slate-400">
-                        <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
+                      <div className="text-stone-500 dark:text-stone-400">
+                        <span className="font-mono font-semibold text-stone-900 dark:text-stone-100">
                           {f.finding_id}
                         </span>
                         <span className="mx-2">·</span>
@@ -733,36 +733,36 @@ export const InvestigationWorkspacePage: React.FC = () => {
                           {isUnresolved ? 'Unresolved Hypothesis' : 'Verified Observation'}
                         </span>
                       </div>
-                      <div className="text-slate-600 dark:text-slate-300 font-medium">
+                      <div className="text-stone-600 dark:text-stone-300 font-medium">
                         Uncertainty: <span className="uppercase font-mono">{f.uncertainty}</span>
                       </div>
                     </div>
 
-                    <p className="text-sm text-slate-900 dark:text-slate-100 leading-relaxed">
+                    <p className="text-sm text-stone-900 dark:text-stone-100 leading-relaxed">
                       {f.claim}
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                       <div className="space-y-1">
-                        <div className="text-xs font-medium text-slate-500">
+                        <div className="text-xs font-medium text-stone-500">
                           Ledger & Graph Evidence (click to inspect):
                         </div>
                         {renderEvidenceButtons(f.evidence_ids)}
                       </div>
                       <div className="space-y-1">
-                        <div className="text-xs font-medium text-slate-500">
+                        <div className="text-xs font-medium text-stone-500">
                           Knowledge Source Citations (click to inspect):
                         </div>
                         {f.source_ids.length > 0 ? (
                           renderEvidenceButtons(f.source_ids)
                         ) : (
-                          <span className="text-xs text-slate-400">None cited</span>
+                          <span className="text-xs text-stone-400">None cited</span>
                         )}
                       </div>
                     </div>
 
                     {f.numeric_claims && f.numeric_claims.length > 0 && (
-                      <div className="pt-2 text-xs text-slate-600 dark:text-slate-400 font-mono tabular-nums">
+                      <div className="pt-2 text-xs text-stone-600 dark:text-stone-400 font-mono tabular-nums">
                         Numeric Assertions:{' '}
                         {f.numeric_claims
                           .map((n) => `${n.metric}(${n.scope}) = ${n.value}`)
@@ -777,7 +777,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                       </div>
                     )}
 
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                    <div className="text-xs text-stone-500 dark:text-stone-400">
                       Uncertainty Rationale: {f.uncertainty_reason}
                     </div>
                   </div>
@@ -790,22 +790,22 @@ export const InvestigationWorkspacePage: React.FC = () => {
 
       {/* TAB 5: Adaptive Evidence Verification (AEV) Panel */}
       {activeTab === 'verification' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-5">
+        <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5 space-y-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-semibold text-stone-900 dark:text-stone-100">
               Adaptive Evidence Verification (AEV) Trace
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-stone-500 dark:text-stone-400">
               Deterministic Existence, Numeric, Property-Support, Contradiction, and Gap Checks + Bounded Targeted Re-Retrieval
             </p>
           </div>
 
           {!activeRun ? (
-            <p className="text-sm text-slate-500 py-8 text-center">
+            <p className="text-sm text-stone-500 py-8 text-center">
               Run an investigation to view verification checks and iterative remediation logs.
             </p>
           ) : activeRun.system_variant !== 'proposed_aev' ? (
-            <div className="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-xs text-slate-600 dark:text-slate-300">
+            <div className="p-4 bg-stone-50 dark:bg-mc-obsidian border border-stone-200 dark:border-stone-800 rounded-md text-xs text-stone-600 dark:text-stone-300">
               Current run used <strong>{SYSTEM_LABELS[activeRun.system_variant].full}</strong>, which deliberately omits the Adaptive Evidence Verification loop as an experimental baseline. Switch the system selector above to <strong>Proposed (Multi-Agent + AEV)</strong> and click &ldquo;Run Investigation&rdquo; to execute the verification loop on this same alert.
             </div>
           ) : (
@@ -813,18 +813,18 @@ export const InvestigationWorkspacePage: React.FC = () => {
               {activeRun.verification_iterations.map((it) => (
                 <div
                   key={it.iteration}
-                  className="border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden"
+                  className="border border-stone-200 dark:border-stone-800 rounded-md overflow-hidden"
                 >
-                  <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">
+                  <div className="px-4 py-2.5 bg-stone-50 dark:bg-mc-obsidian border-b border-stone-200 dark:border-stone-800 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-stone-900 dark:text-stone-100">
                       AEV Loop Iteration #{it.iteration}
                     </span>
-                    <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                    <span className="font-mono tabular-nums text-stone-600 dark:text-stone-400">
                       {it.checks.length - it.failed_count} passed · {it.failed_count} failed
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+                  <div className="divide-y divide-stone-200 dark:divide-stone-800 text-xs">
                     {it.checks.map((chk, idx) => {
                       const passed =
                         chk.status === 'passed' || chk.status === 'llm_judged_passed';
@@ -832,7 +832,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                       return (
                         <div key={idx} className="px-4 py-2.5 flex items-start justify-between gap-4">
                           <div className="space-y-0.5">
-                            <div className="font-medium text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                            <div className="font-medium text-stone-900 dark:text-stone-100 flex items-center gap-2">
                               {passed ? (
                                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                               ) : warn ? (
@@ -844,28 +844,28 @@ export const InvestigationWorkspacePage: React.FC = () => {
                               <span>·</span>
                               <span className="font-mono">{chk.finding_id}</span>
                               {chk.is_llm_judged && (
-                                <span className="text-slate-500 font-mono">
+                                <span className="text-stone-500 font-mono">
                                   (llm_judged — interpretive only)
                                 </span>
                               )}
                             </div>
-                            <p className="text-slate-600 dark:text-slate-300 pl-5">
+                            <p className="text-stone-600 dark:text-stone-300 pl-5">
                               {chk.message}
                             </p>
                           </div>
-                          <span className="font-mono text-slate-500 shrink-0">{chk.status}</span>
+                          <span className="font-mono text-stone-500 shrink-0">{chk.status}</span>
                         </div>
                       );
                     })}
                   </div>
 
                   {it.targeted_actions_taken.length > 0 && (
-                    <div className="px-4 py-2.5 bg-blue-50/50 dark:bg-blue-950/20 border-t border-slate-200 dark:border-slate-800 text-xs space-y-1">
-                      <div className="font-semibold text-blue-800 dark:text-blue-300">
+                    <div className="px-4 py-2.5 bg-mc-orange/10 dark:bg-mc-orange/15 border-t border-stone-200 dark:border-stone-800 text-xs space-y-1">
+                      <div className="font-semibold text-mc-red dark:text-mc-gold">
                         Targeted Re-Retrieval & Remediation Actions Executed:
                       </div>
                       {it.targeted_actions_taken.map((act, i) => (
-                        <div key={i} className="font-mono text-slate-700 dark:text-slate-300">
+                        <div key={i} className="font-mono text-stone-700 dark:text-stone-300">
                           → {act}
                         </div>
                       ))}
@@ -882,11 +882,11 @@ export const InvestigationWorkspacePage: React.FC = () => {
       {activeTab === 'report' && (
         <div className="space-y-6">
           {!activeRun ? (
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-10 text-center space-y-3">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-10 text-center space-y-3">
+              <h2 className="text-base font-semibold text-stone-900 dark:text-stone-100">
                 Ready to Investigate {scenario.alert.alert_id} ({scenario.alert.account_id})
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+              <p className="text-xs text-stone-500 dark:text-stone-400 max-w-xl mx-auto">
                 Click &ldquo;Run Investigation&rdquo; above to execute{' '}
                 <strong>{SYSTEM_LABELS[selectedSystemVariant].full}</strong> on this alert and generate an evidence-grounded human-review report with full audit telemetry.
               </p>
@@ -896,7 +896,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 onClick={() =>
                   void launchInvestigation(scenario.scenario_id, selectedSystemVariant)
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-mc-red hover:bg-mc-red-hover text-white rounded-md transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 Run {SYSTEM_LABELS[selectedSystemVariant].short}
@@ -910,13 +910,13 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 </div>
               )}
 
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6 space-y-6">
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-6 space-y-6">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-4">
                   <div className="space-y-1">
-                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    <div className="text-xs font-mono text-stone-500 dark:text-stone-400">
                       {activeRun.report.report_id} · {SYSTEM_LABELS[activeRun.system_variant].full}
                     </div>
-                    <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                    <h2 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
                       Disposition Recommendation:{' '}
                       <span
                         className={
@@ -930,7 +930,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                           : 'Recommend Low-Risk Closure (Supervisor Sign-Off)'}
                       </span>
                     </h2>
-                    <div className="text-xs text-slate-600 dark:text-slate-400">
+                    <div className="text-xs text-stone-600 dark:text-stone-400">
                       Typology Alignment: <span className="font-mono">{activeRun.report.detected_typology}</span>
                       <span className="mx-2">·</span>
                       Overall Uncertainty:{' '}
@@ -953,7 +953,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={exportReportMarkdown}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-md transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 rounded-md transition-colors cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Markdown
@@ -961,7 +961,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={exportReportJson}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-md transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 rounded-md transition-colors cursor-pointer"
                     >
                       <FileJson className="w-3.5 h-3.5" />
                       JSON
@@ -969,7 +969,7 @@ export const InvestigationWorkspacePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-md transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 rounded-md transition-colors cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       Print / PDF
@@ -979,37 +979,37 @@ export const InvestigationWorkspacePage: React.FC = () => {
 
                 {/* Executive Summary */}
                 <div className="space-y-1.5">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                     Executive Summary
                   </h3>
-                  <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <p className="text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
                     {activeRun.report.executive_summary}
                   </p>
                 </div>
 
                 {/* 1. Verified Observations */}
-                <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="space-y-3 pt-2 border-t border-stone-200 dark:border-stone-800">
+                  <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                     1. Verified Observations ({activeRun.report.verified_observations.length})
                   </h3>
                   {activeRun.report.verified_observations.length === 0 ? (
-                    <p className="text-xs text-slate-500">No observations passed verification.</p>
+                    <p className="text-xs text-stone-500">No observations passed verification.</p>
                   ) : (
                     <div className="space-y-3">
                       {activeRun.report.verified_observations.map((f) => (
                         <div
                           key={f.finding_id}
-                          className="p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-md space-y-2"
+                          className="p-3.5 bg-stone-50 dark:bg-mc-obsidian/60 border border-stone-200 dark:border-stone-800 rounded-md space-y-2"
                         >
-                          <div className="flex items-center justify-between text-xs text-slate-500">
-                            <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                          <div className="flex items-center justify-between text-xs text-stone-500">
+                            <span className="font-mono font-semibold text-stone-800 dark:text-stone-200">
                               {f.finding_id} · {f.agent_origin}
                             </span>
                             <span>
                               Uncertainty: <strong className="uppercase font-mono">{f.uncertainty}</strong>
                             </span>
                           </div>
-                          <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+                          <p className="text-xs text-stone-800 dark:text-stone-200 leading-relaxed">
                             {f.claim}
                           </p>
                           <div className="flex flex-wrap items-center gap-2">
@@ -1022,20 +1022,20 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 </div>
 
                 {/* 2. Unresolved Hypotheses */}
-                <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="space-y-2 pt-2 border-t border-stone-200 dark:border-stone-800">
+                  <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                     2. Unresolved Hypotheses ({activeRun.report.unresolved_hypotheses.length})
                   </h3>
                   {activeRun.report.unresolved_hypotheses.length === 0 ? (
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-stone-500 dark:text-stone-400">
                       All candidate findings were verified or reconciled within budget.
                     </p>
                   ) : (
-                    <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                    <ul className="space-y-2 text-xs text-stone-700 dark:text-stone-300">
                       {activeRun.report.unresolved_hypotheses.map((u) => (
                         <li key={u.finding_id} className="p-3 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 rounded-md">
                           <span className="font-mono font-semibold">{u.finding_id}:</span> {u.claim}{' '}
-                          <span className="text-slate-500">({u.uncertainty_reason})</span>
+                          <span className="text-stone-500">({u.uncertainty_reason})</span>
                         </li>
                       ))}
                     </ul>
@@ -1043,12 +1043,12 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 </div>
 
                 {/* 3. Contradictions */}
-                <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="space-y-2 pt-2 border-t border-stone-200 dark:border-stone-800">
+                  <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                     3. Surfaced Contradictions ({activeRun.report.contradictions.length})
                   </h3>
                   {activeRun.report.contradictions.length === 0 ? (
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-stone-500 dark:text-stone-400">
                       No conflicting KYC profile vs. transaction topology signals detected.
                     </p>
                   ) : (
@@ -1067,22 +1067,22 @@ export const InvestigationWorkspacePage: React.FC = () => {
                 </div>
 
                 {/* 4. Missing Information & 5. Recommended Actions */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-stone-200 dark:border-stone-800">
                   <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                       4. Missing Information & Documentary Gaps
                     </h3>
-                    <ul className="list-disc list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                    <ul className="list-disc list-inside space-y-1 text-xs text-stone-700 dark:text-stone-300">
                       {activeRun.report.missing_information.map((m, idx) => (
                         <li key={idx}>{m}</li>
                       ))}
                     </ul>
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                       5. Recommended Human-Review Actions
                     </h3>
-                    <ol className="list-decimal list-inside space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                    <ol className="list-decimal list-inside space-y-1 text-xs text-stone-700 dark:text-stone-300">
                       {activeRun.report.recommended_human_review_actions.map((a, idx) => (
                         <li key={idx}>{a}</li>
                       ))}
@@ -1092,19 +1092,19 @@ export const InvestigationWorkspacePage: React.FC = () => {
               </div>
 
               {/* Append-Only Audit Log */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                     Append-Only Reproducibility Audit Trail ({activeRun.audit_log.length} entries)
                   </h3>
-                  <span className="text-xs font-mono text-slate-500 tabular-nums">
+                  <span className="text-xs font-mono text-stone-500 tabular-nums">
                     LLM Calls: {activeRun.totals.llmCalls} (Cached: {activeRun.totals.cachedCalls}) · Deterministic Tools: {activeRun.totals.toolCalls}
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 text-slate-500">
+                      <tr className="border-b border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-mc-obsidian/50 text-stone-500">
                         <th className="py-2 px-4">ID</th>
                         <th className="py-2 px-4">Actor · Event</th>
                         <th className="py-2 px-4">Summary</th>
@@ -1113,17 +1113,17 @@ export const InvestigationWorkspacePage: React.FC = () => {
                         <th className="py-2 px-4 text-right">Tokens</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                    <tbody className="divide-y divide-stone-200 dark:divide-stone-800 font-mono">
                       {activeRun.audit_log.map((e) => (
                         <tr key={e.entry_id}>
-                          <td className="py-2 px-4 text-slate-500">{e.entry_id}</td>
-                          <td className="py-2 px-4 text-slate-800 dark:text-slate-200">
+                          <td className="py-2 px-4 text-stone-500">{e.entry_id}</td>
+                          <td className="py-2 px-4 text-stone-800 dark:text-stone-200">
                             {e.actor} · {e.event_type}
                           </td>
-                          <td className="py-2 px-4 font-sans text-slate-700 dark:text-slate-300">
+                          <td className="py-2 px-4 font-sans text-stone-700 dark:text-stone-300">
                             {e.summary}
                           </td>
-                          <td className="py-2 px-4 text-slate-500">
+                          <td className="py-2 px-4 text-stone-500">
                             {e.prompt_hash ?? '—'}
                             {e.cached ? ' (cache)' : ''}
                           </td>

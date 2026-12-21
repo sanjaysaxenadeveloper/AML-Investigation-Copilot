@@ -239,12 +239,12 @@ export const ExperimentsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-100">
             Controlled Experiment Runner
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
             Execute matched paired runs across Baseline A, Baseline B, Proposed (Multi-Agent + AEV), and AEV ablations under identical seed, corpus, and LLM parameters.
           </p>
         </div>
@@ -253,7 +253,7 @@ export const ExperimentsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActivePage('results')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-mc-obsidian dark:bg-mc-gold text-white dark:text-mc-obsidian rounded-md hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
           >
             View Statistical Results & Charts
             <ArrowRight className="w-3.5 h-3.5" />
@@ -262,30 +262,30 @@ export const ExperimentsPage: React.FC = () => {
       </div>
 
       {config.offlineMode && (
-        <div className="px-4 py-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-md text-xs text-amber-900 dark:text-amber-200">
+        <div className="px-4 py-2.5 bg-mc-gold/15 dark:bg-mc-gold/12 border border-mc-gold/50 dark:border-mc-gold/40 rounded-md text-xs text-stone-900 dark:text-mc-gold">
           Demo (Offline) Mode is currently enabled — runs execute instantaneously with zero API cost and are labeled &ldquo;{OFFLINE_SIMULATION_BANNER}&rdquo;. Disable Offline Mode in Settings when ready to collect Live Gemini dissertation metrics.
         </div>
       )}
 
       {/* Configuration Panel */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-5 space-y-5">
+      <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg p-5 space-y-5">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="space-y-2">
-            <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+            <div className="text-xs font-semibold text-stone-900 dark:text-stone-100">
               1. Core Experimental Systems
             </div>
             <div className="space-y-2">
               {STANDARD_SYSTEM_SPECS.map((sp) => (
                 <label
                   key={sp.runLabel}
-                  className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer"
+                  className="flex items-center gap-2 text-xs text-stone-700 dark:text-stone-300 cursor-pointer"
                 >
                   <input
                     type="checkbox"
                     disabled={isRunning}
                     checked={selectedLabels.has(sp.runLabel)}
                     onChange={() => toggleSpec(sp.runLabel)}
-                    className="rounded border-slate-300 text-blue-600"
+                    className="rounded border-stone-300"
                   />
                   {sp.displayName}
                 </label>
@@ -294,21 +294,21 @@ export const ExperimentsPage: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+            <div className="text-xs font-semibold text-stone-900 dark:text-stone-100">
               2. Optional AEV Ablation Configurations
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {ABLATION_SPECS.map((sp) => (
                 <label
                   key={sp.runLabel}
-                  className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer"
+                  className="flex items-center gap-2 text-xs text-stone-600 dark:text-stone-400 cursor-pointer"
                 >
                   <input
                     type="checkbox"
                     disabled={isRunning}
                     checked={selectedLabels.has(sp.runLabel)}
                     onChange={() => toggleSpec(sp.runLabel)}
-                    className="rounded border-slate-300 text-blue-600"
+                    className="rounded border-stone-300"
                   />
                   {sp.displayName.replace('Proposed ', '')}
                 </label>
@@ -317,17 +317,17 @@ export const ExperimentsPage: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+            <div className="text-xs font-semibold text-stone-900 dark:text-stone-100">
               3. Scenario Partition & Budget Cap
             </div>
             <div className="space-y-2.5 text-xs">
               <div>
-                <label className="block text-slate-500 mb-1">Scenario Set:</label>
+                <label className="block text-stone-500 mb-1">Scenario Set:</label>
                 <select
                   disabled={isRunning}
                   value={subset}
                   onChange={(e) => setSubset(e.target.value as ScenarioSubsetKey)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                  className="w-full px-3 py-2 bg-stone-50 dark:bg-mc-obsidian border border-stone-300 dark:border-stone-700 rounded-md focus:outline-none focus:ring-2 focus:ring-mc-orange"
                 >
                   <option value="pilot">
                     Pilot Subset ({subsetCounts.pilot} stratified cases — recommended)
@@ -342,7 +342,7 @@ export const ExperimentsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-stone-500 mb-1">
                   Experiment Cost Cap (USD):
                 </label>
                 <input
@@ -354,15 +354,15 @@ export const ExperimentsPage: React.FC = () => {
                   onChange={(e) =>
                     updateConfig({ costCapUsd: Math.max(0.05, Number(e.target.value) || 1) })
                   }
-                  className="w-full px-3 py-1.5 font-mono tabular-nums bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                  className="w-full px-3 py-1.5 font-mono tabular-nums bg-stone-50 dark:bg-mc-obsidian border border-stone-300 dark:border-stone-700 rounded-md focus:outline-none focus:ring-2 focus:ring-mc-orange"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+        <div className="pt-4 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-stone-500 dark:text-stone-400 font-mono">
             Model: {config.generationModel} · Seed: {config.seed} · Temp: 0 · Max AEV Iters:{' '}
             {config.maxAevIterations}
           </div>
@@ -374,7 +374,7 @@ export const ExperimentsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void clearExperimentSessions()}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-red-600 border border-slate-200 dark:border-slate-800 rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-mc-red border border-stone-200 dark:border-stone-800 rounded-md transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Clear Saved Runs ({experimentSessions.length})
@@ -383,7 +383,7 @@ export const ExperimentsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleStartBatch()}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-mc-red hover:bg-mc-red-hover text-white rounded-md transition-colors cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Run Experiment ({selectedLabels.size} systems)
@@ -394,7 +394,7 @@ export const ExperimentsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleTogglePause}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-amber-600 hover:bg-amber-700 text-white rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-mc-gold text-mc-obsidian rounded-md hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                   {isPaused ? 'Resume' : 'Pause'}
@@ -402,7 +402,7 @@ export const ExperimentsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAbort}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-mc-red hover:bg-mc-red-hover text-white rounded-md transition-colors cursor-pointer"
                 >
                   <Square className="w-3.5 h-3.5" />
                   Stop
@@ -415,7 +415,7 @@ export const ExperimentsPage: React.FC = () => {
         {/* Live Progress Bar */}
         {progress && (
           <div className="space-y-2 pt-2">
-            <div className="flex items-center justify-between text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+            <div className="flex items-center justify-between text-xs font-mono tabular-nums text-stone-600 dark:text-stone-300">
               <span>
                 {isRunning
                   ? isPaused
@@ -428,9 +428,9 @@ export const ExperimentsPage: React.FC = () => {
                 {progress.costUsd.toFixed(5)}
               </span>
             </div>
-            <div className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-blue-600 transition-all duration-150"
+                className="h-full bg-gradient-to-r from-mc-red via-mc-orange to-mc-gold transition-all duration-150"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -445,14 +445,14 @@ export const ExperimentsPage: React.FC = () => {
       </div>
 
       {/* Per-Case Raw Results Table */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white dark:bg-mc-charcoal border border-stone-200 dark:border-stone-800 rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
               Per-Case Empirical Evaluation Records ({displayedRecords.length})
             </h2>
             {latestSession && !isRunning && (
-              <div className="text-xs text-slate-500 font-mono">
+              <div className="text-xs text-stone-500 font-mono">
                 Session {latestSession.session_id} · Subset: {latestSession.subset.toUpperCase()} · Status:{' '}
                 {latestSession.stopped_reason}
               </div>
@@ -464,7 +464,7 @@ export const ExperimentsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={exportLatestCsv}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-md transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Export Raw CSV
@@ -472,7 +472,7 @@ export const ExperimentsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={exportReproducibilityJson}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-md transition-colors cursor-pointer"
               >
                 <FileJson className="w-3.5 h-3.5" />
                 Export Config + JSON
@@ -482,13 +482,13 @@ export const ExperimentsPage: React.FC = () => {
         </div>
 
         {displayedRecords.length === 0 ? (
-          <div className="py-12 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="py-12 px-4 text-center text-xs text-stone-500 dark:text-stone-400">
             No experiment runs executed yet. Select Pilot (25) above and click &ldquo;Run Experiment&rdquo; to evaluate Baseline A, Baseline B, and Proposed (Multi-Agent + AEV) side by side.
           </div>
         ) : (
           <div className="overflow-x-auto max-h-[480px]">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+              <thead className="sticky top-0 bg-stone-50 dark:bg-mc-obsidian border-b border-stone-200 dark:border-stone-800 text-stone-500">
                 <tr>
                   <th className="py-2.5 px-3">Scenario</th>
                   <th className="py-2.5 px-3">Typology</th>
@@ -503,23 +503,23 @@ export const ExperimentsPage: React.FC = () => {
                   <th className="py-2.5 px-3 text-right">Tokens</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums">
+              <tbody className="divide-y divide-stone-200 dark:divide-stone-800 font-mono tabular-nums">
                 {displayedRecords.map((r, idx) => (
-                  <tr key={`${r.scenario_id}_${r.run_label}_${idx}`} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                    <td className="py-2 px-3 font-medium text-slate-900 dark:text-slate-100">
+                  <tr key={`${r.scenario_id}_${r.run_label}_${idx}`} className="hover:bg-stone-50 dark:hover:bg-stone-800/40">
+                    <td className="py-2 px-3 font-medium text-stone-900 dark:text-stone-100">
                       {r.scenario_id}
                     </td>
-                    <td className="py-2 px-3 font-sans text-slate-600 dark:text-slate-400">
+                    <td className="py-2 px-3 font-sans text-stone-600 dark:text-stone-400">
                       {r.typology}
                     </td>
-                    <td className="py-2 px-3 text-slate-800 dark:text-slate-200">
+                    <td className="py-2 px-3 text-stone-800 dark:text-stone-200">
                       {r.run_label}
                     </td>
                     <td
                       className={`py-2 px-3 text-right font-semibold ${
                         r.detection_correct === 1
                           ? 'text-emerald-600 dark:text-emerald-400'
-                          : 'text-red-600 dark:text-red-400'
+                          : 'text-mc-red dark:text-red-400'
                       }`}
                     >
                       {r.detection_correct === 1 ? 'OK' : 'ERR'}
@@ -541,8 +541,8 @@ export const ExperimentsPage: React.FC = () => {
                         ? '—'
                         : `${(r.contradiction_handled * 100).toFixed(0)}%`}
                     </td>
-                    <td className="py-2 px-3 text-right text-slate-500">{r.latency_ms}ms</td>
-                    <td className="py-2 px-3 text-right text-slate-500">{r.total_tokens}</td>
+                    <td className="py-2 px-3 text-right text-stone-500">{r.latency_ms}ms</td>
+                    <td className="py-2 px-3 text-right text-stone-500">{r.total_tokens}</td>
                   </tr>
                 ))}
               </tbody>
